@@ -2,8 +2,15 @@
    assets) so the installed PWA loads offline. The page itself is
    network-first (so updates reach players); local assets are
    cache-first. External resources (three.js CDN, Google Fonts) are
-   never cached — they are fetched from the network as usual. */
-var CACHE = "phone-factory-v1";
+   never cached — they are fetched from the network as usual.
+   v2 (2026-11-29 repair): the v1 precache list still named the three
+   reference photos deleted in the Nov 29 cleanup (ref-hall/pink/row),
+   and cache.addAll() rejects if ANY entry 404s — so the worker could
+   never install or update again, and phones kept the stale v1 cache
+   forever. v2 drops the deleted files, precaches the actual live
+   background (ref-bg-1.webp, missing from v1), and the new cache
+   name makes the activate handler purge the v1 cache on takeover. */
+var CACHE = "phone-factory-v2";
 var SHELL = [
   "./",
   "./index.html",
@@ -17,9 +24,7 @@ var SHELL = [
   "./assets/lin-era1.webp",
   "./assets/lin-era3.webp",
   "./assets/lin-era5.webp",
-  "./assets/ref-hall.jpg",
-  "./assets/ref-pink.jpg",
-  "./assets/ref-row.jpg"
+  "./assets/ref-bg-1.webp"
 ];
 
 self.addEventListener("install", function (event) {
