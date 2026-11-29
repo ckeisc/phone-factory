@@ -9,12 +9,13 @@
    never install or update again, and phones kept the stale v1 cache
    forever. v2 drops the deleted files, precaches the actual live
    background (ref-bg-1.webp, missing from v1), and the new cache
-   name makes the activate handler purge the v1 cache on takeover. */
-var CACHE = "phone-factory-v2";
+   name makes the activate handler purge the v1 cache on takeover.
+   v3 (2026-11-29 icon fix): manifest.json replaced by manifest.webmanifest with the new coyote icon set; cache renamed so phones refetch the new icons. */
+var CACHE = "phone-factory-v3";
 var SHELL = [
   "./",
   "./index.html",
-  "./assets/manifest.json",
+  "./assets/manifest.webmanifest",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/icon-maskable-512.png",
