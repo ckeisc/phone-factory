@@ -11,8 +11,9 @@
    background (ref-bg-1.webp, missing from v1), and the new cache
    name makes the activate handler purge the v1 cache on takeover.
    v3 (2026-11-29 icon fix): manifest.json replaced by manifest.webmanifest with the new coyote icon set; cache renamed so phones refetch the new icons.
-   v4 (2026-11-29 icon fix follow-up): icon links now point at real files (iOS ignores data: apple-touch-icon); favicon-32 added to precache. */
-var CACHE = "phone-factory-v4";
+   v4 (2026-11-29 icon fix follow-up): icon links now point at real files (iOS ignores data: apple-touch-icon); favicon-32 added to precache.
+   v5 (2026-12-01 new icon): coyote icon set replaced by the almost-assembled phone-layers artwork; cache renamed so phones refetch the new icons. */
+var CACHE = "phone-factory-v5";
 var SHELL = [
   "./",
   "./index.html",
